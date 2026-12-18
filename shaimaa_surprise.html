@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b20">
+<title>A little universe for Shaimaa ✨</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+  :root { --pink:#ff8eb7; --soft:#f8dce9; --muted:#b9bad0; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:#fff;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(114,89,180,.28), transparent 32%),
+      radial-gradient(circle at 85% 80%, rgba(199,76,135,.18), transparent 35%),
+      linear-gradient(145deg,#080a1c,#17132e 55%,#090b20);
+    font-family:'Cairo',sans-serif;
+  }
+  .stars,.stars:before,.stars:after {
+    position:fixed; inset:0; content:""; pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 12% 20%,#fff 50%,transparent 60%),
+      radial-gradient(1px 1px at 75% 13%,#fff 50%,transparent 60%),
+      radial-gradient(2px 2px at 87% 46%,#ffd7e8 50%,transparent 60%),
+      radial-gradient(1px 1px at 34% 72%,#fff 50%,transparent 60%),
+      radial-gradient(1.5px 1.5px at 61% 84%,#fff 50%,transparent 60%),
+      radial-gradient(1px 1px at 8% 88%,#ffd7e8 50%,transparent 60%);
+    opacity:.7; animation:twinkle 5s ease-in-out infinite alternate;
+  }
+  .stars:before { transform:translate(30px,18px) scale(1.2); opacity:.35; }
+  .stars:after { transform:translate(-20px,35px) scale(.8); opacity:.45; }
+  @keyframes twinkle { from{opacity:.3} to{opacity:.85} }
+  .wrap { min-height:100vh; display:grid; place-items:center; padding:28px 18px; position:relative; z-index:1; }
+  .card {
+    width:min(100%,570px); text-align:center; padding:clamp(26px,6vw,48px) clamp(20px,6vw,48px);
+    border:1px solid rgba(255,255,255,.14); border-radius:30px;
+    background:linear-gradient(155deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+    box-shadow:0 24px 80px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.12);
+    backdrop-filter:blur(14px);
+  }
+  .eyebrow { color:#f6b9d1; letter-spacing:2px; font-size:.78rem; direction:ltr; }
+  .orb { width:94px;height:94px;margin:20px auto 24px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#ffe6f0,#ff91bd 35%,#8f4b9b 75%);
+    box-shadow:0 0 35px rgba(255,142,183,.4),0 0 90px rgba(255,142,183,.15);
+    font-size:2.25rem; animation:float 4s ease-in-out infinite; }
+  @keyframes float { 50%{transform:translateY(-9px)} }
+  h1 { font-size:clamp(1.7rem,6vw,2.45rem); line-height:1.45; margin:0 0 12px; }
+  .sub { color:var(--muted); line-height:2; margin:0 auto 25px; max-width:390px; }
+  button {
+    border:0; border-radius:999px; padding:14px 27px; cursor:pointer; color:#32152a;
+    background:linear-gradient(100deg,#ffd5e5,#ff91b8); font:700 1rem 'Cairo',sans-serif;
+    box-shadow:0 8px 30px rgba(255,142,183,.25); transition:transform .2s,box-shadow .2s;
+  }
+  button:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(255,142,183,.38); }
+  button:active { transform:scale(.98); }
+  .letter { display:none; text-align:right; animation:reveal .9s ease both; }
+  @keyframes reveal { from{opacity:0;transform:translateY(15px)} to{opacity:1;transform:none} }
+  .letter h2 { text-align:center; color:#ffd0e2; font-size:1.6rem; margin:0 0 20px; }
+  .letter p { color:#f5eaf0; line-height:2.15; font-size:1.02rem; margin:0 0 15px; }
+  .letter .english { direction:ltr; text-align:center; font-family:'Playfair Display',serif; color:#ffc3da; font-size:1.18rem; margin:25px 0 8px; }
+  .signature { text-align:center; color:#ffb6d0; font-weight:700; margin-top:25px; }
+  .tiny { color:#9293ad; font-size:.75rem; text-align:center; margin-top:22px; }
+  .heart { position:fixed; bottom:-30px; color:rgba(255,160,195,.65); pointer-events:none; animation:rise linear forwards; z-index:2; }
+  @keyframes rise { to { transform:translateY(-110vh) rotate(25deg); opacity:0; } }
+  .divider { width:72px;height:1px;background:linear-gradient(90deg,transparent,#ff9cbe,transparent);margin:22px auto; }
+  @media (prefers-reduced-motion: reduce) { *,*:before,*:after{animation:none!important;transition:none!important;} }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="wrap">
+  <section class="card" aria-live="polite">
+    <div id="intro">
+      <div class="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</div>
+      <div class="orb">✦</div>
+      <h1>فيه حتة من قلبي<br>عايزة توصلك النهارده</h1>
+      <p class="sub">مش هتاخد من وقتك كتير… بس أتمنى تسيب جواكي ابتسامة صغيرة. 🤍</p>
+      <button id="openBtn">افتحي المفاجأة ✨</button>
+    </div>
+
+    <article class="letter" id="letter">
+      <div class="eyebrow" style="text-align:center">TO MY SHAIMAA</div>
+      <h2>يا شيماء… يا أجمل صدفة في أيامي</h2>
+      <div class="divider"></div>
+      <p>يا شيماء، ساعات بحاول أوصفلك إنتِ بالنسبالي إيه، وبحس إن كل الكلام صغير على اللي جوايا. إنتِ مش مجرد حد بحبه… إنتِ الشخص اللي وجوده بيخلّي قلبي يبتسم من غير سبب.</p>
+      <p>بحبك في كل حالاتك، بحب ضحكتك اللي بتعدّيلي اليوم، وصوتك اللي مهما كنت تعبان بيخليني عايز أفضل أسمعه، وبحب حتى أبسط تفاصيلك اللي يمكن إنتِ متاخديش بالك منها، لكنها عندي حاجات مميزة جدًا.</p>
+      <p>لو خيروني بين ألف حكاية حلوة، هختار أعيش حكايتنا إحنا. ولو رجع بيا الوقت لأول مرة عرفتك فيها، هختار أقرب منك وأحبك من جديد، بنفس القلب… ويمكن أكتر.</p>
+      <p>نفسي أكون الشخص اللي تلاقي عنده الحب والحنية والونس، واللي أول ما تحكيله عن يومك تحسي إنك وصلتي لمكانك. نفسي أشاركك ضحكتك، وأسمع أحلامك، وأكون جنبك في كل لحظة حلوة جاية.</p>
+      <p>وحتى لو بينا مسافات، قلبي عمره ما حس إنك بعيدة. إنتِ حاضرة في تفاصيل يومي، في الأغاني اللي بفكر إنها شبهك، وفي اللحظات اللي بتمنى لو كنتِ فيها جنبي. مستني اليوم اللي أشوف فيه عيونك من غير شاشة، وأقولك كل ده وأنا ماسك إيدك.</p>
+      <p class="english">“If I had to choose again,<br>my heart would still find its way to you.”</p>
+      <div class="divider"></div>
+      <p style="text-align:center">عايزك تعرفي إنك غالية عندي بطريقة أكبر من أي رسالة، وإن قلبي مبسوط إنك فيه. أتمنى أفضل أشوفك مبسوطة، وأكون سبب في ابتسامتك، ونفضل نخلق سوا ذكريات نحكي عنها ونضحك كل ما نفتكرها. ❤️</p>
+      <div class="signature">بحبك يا شيماء… حب أكبر من الكلام كله. ❤️</div>
+      <div class="tiny">MADE WITH LOVE · ONLY FOR YOU</div>
+    </article>
+  </section>
+</main>
+<script>
+  const intro = document.getElementById('intro');
+  const letter = document.getElementById('letter');
+  document.getElementById('openBtn').addEventListener('click', () => {
+    intro.style.display = 'none';
+    letter.style.display = 'block';
+    for (let i=0;i<18;i++) setTimeout(makeHeart, i*170);
+  });
+  function makeHeart() {
+    const el = document.createElement('span');
+    el.className = 'heart';
+    el.textContent = ['♡','♥','✦'][Math.floor(Math.random()*3)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (13+Math.random()*19) + 'px';
+    el.style.animationDuration = (5+Math.random()*5) + 's';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),10500);
+  }
+</script>
+</body>
+</html>
